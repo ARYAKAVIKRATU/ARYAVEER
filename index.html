@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+    /* This is a CSS Comment - it doesn't show up on the site */
+    .progress-container {
+        width: 100%;
+        background-color: #e0e0e0;
+        border-radius: 10px;
+        height: 10px;
+        margin-bottom: 5px;
+    }
+
+    #progress-bar {
+        width: 0%; /* Starts at zero */
+        height: 100%;
+        background-color: #27ae60;
+        border-radius: 10px;
+        transition: width 0.5s ease; /* Makes the bar slide smoothly */
+    }
+
+    #progress-text {
+        font-size: 0.8rem;
+        color: #7f8c8d;
+        margin-bottom: 15px;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7f6; /* A light, clean grey */
+        color: #333; /* Dark grey text for easier reading */
+        line-height: 1.6;
+        padding: 40px;
+        max-width: 800px;
+        margin: auto; /* This centers your whole website! */
+    }
+
+    h1 {
+        color: #2c3e50;
+        text-align: center;
+        border-bottom: 3px solid #27ae60; /* A nice "Fitness Green" line */
+        padding-bottom: 10px;
+    }
+
+    img {
+        display: block;
+        margin: 20px auto; /* Centers your image */
+        border-radius: 50%; /* Makes your square photo a circle! */
+        border: 5px solid white;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1); /* Adds a soft shadow */
+    }
+    /* Add this below your 'img' styles */
+    .card {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        border-left: 5px solid #27ae60;
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth movement */
+    }
+
+    .card:hover {
+        transform: translateY(-5px); /* Lifts the card up */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Deepens the shadow */
+    }
+
+    ul {
+        list-style-type: none; 
+        padding-left: 0;
+    }
+</style>
+    <title>AMAN's Growth Hub</title>
+</head>
+<body>
+
+    <h1>AMAN's Growth Dashboard</h1>
+    <img src="profile.jpg" alt="AMAN's Profile" width="200">
+    <p>Documenting my path to AI Architect & Peak Fitness.</p>
+
+   <div class="card">
+    <h2>🚀 Tech Goals</h2>
+    
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+    <p id="progress-text">0% Complete</p>
+
+    <ul>
+        <li><input type="checkbox" class="goal-check" onclick="updateProgress()"> Learn HTML/CSS fundamentals</li>
+        <li><input type="checkbox" class="goal-check" onclick="updateProgress()"> Understand AI Agent Architecture</li>
+        <li><input type="checkbox" class="goal-check" onclick="updateProgress()"> Build 3 Mini-Projects</li>
+    </ul>
+</div>
+
+    <div class="card">
+        <h2>💪 Fitness & Health</h2>
+        <ul>
+            <li>Daily Aawla intake (for health)</li>
+            <li>Morning workout routine</li>
+            <li>Track 6-month progress</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>📚 Current Learning Path</h2>
+        <h3>Deep Learning (NPTEL)</h3>
+        <ul>
+            <li><strong>Status:</strong> Analyzing Prerequisites</li>
+            <li><strong>Focus:</strong> CNNs, Object Detection, and Attention Mechanisms</li>
+            <li><strong>Instructor:</strong> Prof. Prabir Kumar Biswas</li>
+        </ul>
+        <h3>Data Foundations</h3>
+        <input type="checkbox" checked> Python Basics <br>
+        <input type="checkbox"> DBMS Fundamentals <br>
+        <input type="checkbox"> AI Agent Architecture Patterns
+    </div>
+    
+<div class="card">
+    <h2>📝 Daily Growth Log</h2>
+    
+    <select id="logCategory" style="padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <option value="🤖 AI & Tech">AI & Tech</option>
+        <option value="💪 Fitness">Fitness</option>
+        <option value="🎓 College">College</option>
+        <option value="💡 Other">Other</option>
+    </select>
+
+    <input type="text" id="logInput" placeholder="What did you learn today?" style="width: 80%; padding: 10px;">
+    <button onclick="saveLog()">Add Log</button>
+    
+    <ul id="logList" style="margin-top: 20px;">
+        </ul>
+    <button onclick="clearLogs()" style="background-color: #e74c3c; margin-top: 10px;">Clear All</button>
+</div>
+
+    <div class="card" style="border-left-color: #3498db;"> 
+        
+        <h2>🔗 Connect With Me</h2>
+        <p>Follow my journey as I build AI Agents and hit my fitness goals:</p>
+        
+        <a href="https://github.com/AMANJha09" target="_blank">View My GitHub</a> | 
+        <a href="https://www.linkedin.com/in/AMAN-kumar-jha-8a63b43ab/" target="_blank">LinkedIn Profile</a>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+    <script>
+        // 2. Your specific Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAGxUemfy5PzNRrCGPfM-4Slg12nKoJT3o",
+            authDomain: "growth-hub-a5fea.firebaseapp.com",
+            databaseURL: "https://growth-hub-a5fea-default-rtdb.firebaseio.com",
+            projectId: "growth-hub-a5fea",
+            storageBucket: "growth-hub-a5fea.appspot.com",
+            messagingSenderId: "215442116611",
+            appId: "1:215442116611:web:647f946e763388aee23e36"
+        };
+
+        // 3. Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // 4. Save to Cloud Function
+        function saveLog() {
+            const input = document.getElementById('logInput');
+            const category = document.getElementById('logCategory');
+            if (input.value === "") return;
+
+            // This pushes the data to Google's servers
+            database.ref('logs').push({
+                text: input.value,
+                category: category.value,
+                time: new Date().toLocaleString()
+            });
+
+            input.value = ""; // Clear the box
+        }
+
+        // 5. Listen to Cloud Function (Syncs all devices!)
+        database.ref('logs').on('value', (snapshot) => {
+            const list = document.getElementById('logList');
+            list.innerHTML = ""; // Clear the screen list
+            const data = snapshot.val();
+            
+            if (data) {
+                // Convert the Cloud objects into the list you see on screen
+                Object.keys(data).reverse().forEach(id => {
+                    const log = data[id];
+                    let li = document.createElement('li');
+                    li.style.borderBottom = "1px solid #eee";
+                    li.style.padding = "10px 0";
+                    li.innerHTML = `
+                        <span style="background: #e8f5e9; color: #27ae60; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold;">
+                            ${log.category}
+                        </span>
+                        <small style="color: #95a5a6; margin-left: 10px;">${log.time}</small><br>
+                        <div style="margin-top: 5px;">${log.text}</div>
+                    `;
+                    list.appendChild(li);
+                });
+            }
+        });
+
+        // 6. Clear Cloud Function
+        function clearLogs() {
+            if(confirm("Are you sure you want to delete all logs from the Cloud?")) {
+                database.ref('logs').remove();
+            }
+        }
+
+        // Progress Bar Logic (Keep this here too!)
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.goal-check');
+            const checkedCount = Array.from(checkboxes).filter(c => c.checked).length;
+            const percentage = Math.round((checkedCount / checkboxes.length) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerHTML = percentage + '% Complete';
+        }
+    </script>
+</body>
+</html>
